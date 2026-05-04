@@ -1,0 +1,52 @@
+[project]
+name = "korean-tagging"
+version = "0.1.0"
+description = "Korean POS tagging wrapper for MeCab-ko"
+authors = [
+    { name = "UCREL Research Centre", email = "ucrel@lancaster.ac.uk" },
+]
+license = "Apache-2.0"
+license-files = [
+    "LICENSE",
+]
+dependencies = [
+    "mecab-ko>=1.0.2",
+]
+
+requires-python = ">=3.10, <3.14"
+
+[project.readme]
+file = "README.md"
+content-type = "text/markdown"
+
+
+
+[dependency-groups]
+dev = [
+    "coverage[toml]>=6.0.0",
+    "pytest>=6.0,!=7.1.0,!=8.1.0",
+    "typer>=0.25.1",
+    "datasets>=4.8.5",
+    "ruff>=0.15.12",
+    "ty>=0.0.34",
+]
+
+
+[tool.ruff.lint]
+extend-select = ["I"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+testpaths = [
+    "tests"
+]
+
+[tool.coverage.run]
+branch = true
+source = [
+    "korean_tagging"
+]
+command_line = "-m pytest"
+
+[tool.coverage.report]
+show_missing = true
